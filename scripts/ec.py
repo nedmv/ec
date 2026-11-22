@@ -61,11 +61,12 @@ def run(part1=None, part2=None, part3=None, **kwargs):
                 basename = os.path.splitext(target)[0]
                 if basename in answers:
                     expected_ans = answers[basename]
-                    if expected_ans == ans:
+                    if expected_ans is not None and str(expected_ans) == str(ans):
                         correct_answers += 1
                         print("   Correct!", end = '')
                     else:
-                        print(f", expected {expected_ans}", end = '')
+                        if expected_ans is not None:
+                            print(f", expected {expected_ans}", end = '')
                 print()
             except Exception as e:
                 print(f"Failed to process {target}, exception: {str(e)}")
